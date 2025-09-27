@@ -1,0 +1,1067 @@
+# MetroPark System - Complete User Guide & Training Manual
+
+## Table of Contents
+
+1. [System Overview](#system-overview)
+2. [Architecture & Technology](#architecture--technology)
+3. [User Portals](#user-portals)
+4. [Global/Public Pages](#globalpublic-pages)
+5. [Motorist Portal](#motorist-portal)
+6. [Agent Portal](#agent-portal)
+7. [Enforcement Portal](#enforcement-portal)
+8. [Admin Portal](#admin-portal)
+9. [Shared Components](#shared-components)
+10. [User Workflows](#user-workflows)
+11. [Technical Implementation](#technical-implementation)
+12. [Training Guidelines](#training-guidelines)
+
+---
+
+## System Overview
+
+MetroPark is a comprehensive digital parking management system designed for modern municipalities. It provides a complete ecosystem for managing parking payments, enforcement, violations, and compliance through four specialized portals.
+
+### Core Purpose
+- **Digitize parking operations** from payment to enforcement
+- **Streamline compliance checking** with QR code technology
+- **Provide transparent revenue tracking** for municipalities
+- **Enable mobile-first enforcement** for field officers
+- **Offer convenient payment options** for motorists
+
+### Key Features
+- **Multi-portal architecture** serving different user types
+- **QR code integration** for instant verification
+- **Real-time payment processing** with receipt generation
+- **Mobile-optimized enforcement tools** for field operations
+- **Comprehensive admin dashboard** for system oversight
+- **Commission-based agent system** for voucher distribution
+
+---
+
+## Architecture & Technology
+
+### Technical Stack
+- **Framework**: Next.js 15 with App Router
+- **Styling**: Tailwind CSS v4 with shadcn/ui components
+- **Forms**: React Hook Form with Zod validation
+- **State Management**: Server Components with Server Actions
+- **Database**: Prisma ORM (database-agnostic)
+- **Authentication**: Secure session-based auth
+- **Payments**: PSSP-compliant payment processing
+- **Mobile**: Progressive Web App (PWA) capabilities
+
+### File Structure
+\`\`\`
+app/
+├── page.tsx                    # Landing page
+├── layout.tsx                  # Root layout
+├── globals.css                 # Global styles
+├── auth/                       # Authentication pages
+├── legal/                      # Legal pages
+├── motorist/                   # Motorist portal
+├── agent/                      # Agent portal
+├── officer/                    # Enforcement portal
+├── admin/                      # Admin portal
+└── status/                     # Public status pages
+
+components/
+├── ui/                         # shadcn/ui components
+├── shared/                     # Reusable components
+└── layout/                     # Layout components
+\`\`\`
+
+### Design System
+- **Colors**: Professional municipal palette with blue accents
+- **Typography**: Geist Sans for UI, Geist Mono for code
+- **Spacing**: Consistent 8px grid system
+- **Components**: Accessible, mobile-first design
+- **Dark Mode**: Full dark mode support
+
+---
+
+## User Portals
+
+MetroPark serves four distinct user types through specialized portals:
+
+### 1. **Motorist Portal** (`/motorist/*`)
+**Target Users**: Vehicle owners, drivers, parking customers
+**Primary Functions**: Payment, receipt management, vehicle registration
+
+### 2. **Agent Portal** (`/agent/*`)
+**Target Users**: Authorized voucher sellers, parking agents
+**Primary Functions**: Voucher sales, commission tracking, customer management
+
+### 3. **Enforcement Portal** (`/officer/*`)
+**Target Users**: Parking enforcement officers, compliance checkers
+**Primary Functions**: QR scanning, violation issuance, evidence collection
+
+### 4. **Admin Portal** (`/admin/*`)
+**Target Users**: System administrators, municipal managers
+**Primary Functions**: System oversight, user management, analytics
+
+---
+
+## Global/Public Pages
+
+### Landing Page (`/page.tsx`)
+**Purpose**: Public-facing homepage showcasing system features
+**Key Elements**:
+- Hero section with value proposition
+- Feature overview for all four portals
+- Technology highlights (QR codes, secure payments, mobile-first)
+- Call-to-action for registration and demo
+
+**Training Notes**: Use this page to explain the system to stakeholders and new users.
+
+### Authentication Pages (`/auth/*`)
+
+#### Sign In (`/auth/sign-in/page.tsx`)
+**Purpose**: User authentication entry point
+**Features**:
+- Email/password login
+- Role-based redirection
+- "Remember me" functionality
+- Password reset link
+
+#### Forgot Password (`/auth/forgot-password/page.tsx`)
+**Purpose**: Password recovery initiation
+**Process**:
+1. User enters email address
+2. System sends reset link
+3. Redirects to OTP verification
+
+#### OTP Verification (`/auth/verify-otp/page.tsx`)
+**Purpose**: Two-factor authentication and password reset verification
+**Features**:
+- 6-digit OTP input
+- Resend functionality
+- Auto-submit on completion
+- Secure token validation
+
+### Legal Pages (`/legal/*`)
+
+#### Terms of Service (`/legal/terms/page.tsx`)
+**Purpose**: Legal terms and conditions
+**Content**: Service terms, user responsibilities, liability limitations
+
+#### Privacy Policy (`/legal/privacy/page.tsx`)
+**Purpose**: Data protection and privacy information
+**Content**: Data collection, usage, storage, and user rights
+
+### Public Status Pages (`/status/*`)
+
+#### System Status (`/status/page.tsx`)
+**Purpose**: Real-time system health monitoring
+**Features**:
+- Service status indicators
+- Recent incidents
+- Maintenance schedules
+- Performance metrics
+
+#### Public Receipt Verification (`/status/[publicId]/page.tsx`)
+**Purpose**: Public verification of parking receipts
+**Features**:
+- QR code scanning
+- Receipt validation
+- Public verification without login
+- Anti-fraud measures
+
+### Support Pages
+
+#### Help Center (`/help/page.tsx`)
+**Purpose**: User support and documentation
+**Features**:
+- FAQ sections for each portal
+- Video tutorials
+- Contact information
+- Troubleshooting guides
+
+#### Contact (`/contact/page.tsx`)
+**Purpose**: Customer support contact
+**Features**:
+- Contact form
+- Support channels
+- Office locations
+- Response time expectations
+
+### Error Pages
+
+#### 404 Page (`/404.tsx`)
+**Purpose**: Handle page not found errors
+**Features**: User-friendly error message with navigation options
+
+#### 500 Page (`/500.tsx`)
+**Purpose**: Handle server errors
+**Features**: Error reporting and recovery options
+
+---
+
+## Motorist Portal
+
+**Access**: `/motorist/*`
+**Target Users**: Vehicle owners, drivers, parking customers
+**Authentication Required**: Yes
+
+### Dashboard (`/motorist/page.tsx`)
+**Purpose**: Central hub for motorist activities
+**Key Features**:
+- Quick parking payment button
+- Recent parking sessions
+- Active parking status
+- Quick access to receipts, vehicles, and history
+- Payment summary statistics
+
+**Training Points**:
+- Emphasize the "Park Now" quick action
+- Show how to check active parking status
+- Explain the summary statistics
+
+### Parking Management
+
+#### Find Parking (`/motorist/find-parking/page.tsx`)
+**Purpose**: Locate available parking spaces
+**Features**:
+- Interactive map view
+- Location search
+- "Use My Location" GPS functionality
+- Parking zone information
+- Real-time availability
+- Pricing information
+
+**Technical Notes**:
+- Integrates with geolocation API
+- Requires location permissions
+- Shows parking zones and rates
+
+#### Park Now (`/motorist/park/page.tsx`)
+**Purpose**: Initiate parking session
+**Process**:
+1. Select vehicle from registered list
+2. Choose parking duration
+3. Confirm location
+4. Process payment
+5. Generate QR code receipt
+
+#### Select Dates (`/motorist/select-dates/page.tsx`)
+**Purpose**: Choose parking duration and dates
+**Features**:
+- Calendar date picker
+- Time slot selection
+- Duration calculator
+- Pricing preview
+- Multi-day parking options
+
+### Payment & Checkout
+
+#### Checkout (`/motorist/checkout/page.tsx`)
+**Purpose**: Payment processing for parking sessions
+**Features**:
+- Payment method selection
+- Order summary
+- Tax calculations
+- Secure payment processing
+- Receipt generation
+
+**Security Notes**:
+- PSSP-compliant payment processing
+- Encrypted payment data
+- PCI DSS compliance
+
+#### Payment Verification (`/motorist/verify/page.tsx`)
+**Purpose**: Confirm payment completion
+**Features**:
+- Payment status verification
+- Receipt download
+- QR code generation
+- Email receipt option
+
+### Receipt Management
+
+#### Receipts List (`/motorist/receipts/page.tsx`)
+**Purpose**: View all parking receipts
+**Features**:
+- Searchable receipt list
+- Filter by date, status, vehicle
+- Download individual receipts
+- Bulk operations
+- Summary statistics
+
+#### Individual Receipt (`/motorist/receipt/page.tsx`)
+**Purpose**: General receipt listing (alternative to receipts)
+**Features**: Similar to receipts list with different layout
+
+#### Receipt Details (`/motorist/receipt/[id]/page.tsx`)
+**Purpose**: Detailed view of specific receipt
+**Features**:
+- Complete receipt information
+- QR code display
+- Download PDF option
+- Share functionality
+- Parking session details
+- Payment information
+
+### Vehicle Management
+
+#### Vehicle List (`/motorist/vehicles/page.tsx`)
+**Purpose**: Manage registered vehicles
+**Features**:
+- Vehicle list with details
+- Add new vehicle button
+- Edit/delete options
+- Default vehicle setting
+- Vehicle verification status
+
+#### Add Vehicle (`/motorist/vehicles/add/page.tsx`)
+**Purpose**: Register new vehicle
+**Form Fields**:
+- License plate number
+- Vehicle make and model
+- Color
+- Vehicle type
+- Verification documents
+
+**Validation**:
+- Plate number format validation
+- Duplicate plate checking
+- Required field validation
+
+#### View Vehicle (`/motorist/vehicles/[id]/page.tsx`)
+**Purpose**: Detailed vehicle information
+**Features**:
+- Complete vehicle details
+- Parking history for this vehicle
+- Edit vehicle button
+- Delete vehicle option
+- Verification status
+
+#### Edit Vehicle (`/motorist/vehicles/[id]/edit/page.tsx`)
+**Purpose**: Modify vehicle information
+**Features**:
+- Pre-populated form
+- Validation rules
+- Change tracking
+- Confirmation dialog
+
+### History & Profile
+
+#### Parking History (`/motorist/history/page.tsx`)
+**Purpose**: View past parking sessions
+**Features**:
+- Chronological session list
+- Filter by date range, vehicle, location
+- Session details
+- Receipt links
+- Export functionality
+
+#### Profile Management (`/motorist/profile/page.tsx`)
+**Purpose**: User account management
+**Features**:
+- Personal information
+- Contact details
+- Password change
+- Payment methods
+- Notification preferences
+
+#### Notifications (`/motorist/notifications/page.tsx`)
+**Purpose**: System notifications and alerts
+**Features**:
+- Parking reminders
+- Payment confirmations
+- Violation notices
+- System updates
+- Notification preferences
+
+---
+
+## Agent Portal
+
+**Access**: `/agent/*`
+**Target Users**: Authorized voucher sellers, parking agents
+**Authentication Required**: Yes
+
+### Dashboard (`/agent/page.tsx`)
+**Purpose**: Agent activity overview
+**Key Features**:
+- Sales summary statistics
+- Commission earnings
+- Recent transactions
+- Quick actions (create voucher, view customers)
+- Performance metrics
+
+**Training Points**:
+- Focus on commission tracking
+- Explain voucher creation process
+- Show customer management importance
+
+### Voucher Management
+
+#### Voucher List (`/agent/vouchers/page.tsx`)
+**Purpose**: View all created vouchers
+**Features**:
+- Voucher status tracking
+- Search and filter options
+- Bulk operations
+- Sales statistics
+- Commission calculations
+
+#### Create Voucher (`/agent/vouchers/create/page.tsx`)
+**Purpose**: Generate new parking vouchers
+**Process**:
+1. Select voucher type and duration
+2. Set quantity
+3. Calculate pricing
+4. Generate voucher codes
+5. Print or digital delivery
+
+**Business Rules**:
+- Commission rates apply
+- Minimum/maximum quantities
+- Expiration date rules
+
+#### Voucher QR Code (`/agent/vouchers/[id]/qr/page.tsx`)
+**Purpose**: Display voucher QR code for customer
+**Features**:
+- Large QR code display
+- Voucher details
+- Expiration information
+- Print option
+- Customer instructions
+
+### Sales Management
+
+#### Sales History (`/agent/sales/page.tsx`)
+**Purpose**: Track all sales transactions
+**Features**:
+- Detailed sales records
+- Revenue tracking
+- Customer information
+- Commission calculations
+- Export functionality
+
+#### Bulk Sell (`/agent/bulk-sell/page.tsx`)
+**Purpose**: Process multiple voucher sales
+**Features**:
+- Quantity selection
+- Bulk pricing
+- Customer assignment
+- Batch processing
+- Confirmation workflow
+
+#### Bulk Sell Confirmation (`/agent/bulk-sell/confirmation/page.tsx`)
+**Purpose**: Confirm bulk sale transaction
+**Features**:
+- Transaction summary
+- Final pricing
+- Commission breakdown
+- Payment processing
+- Receipt generation
+
+### Customer Management
+
+#### Customer List (`/agent/customers/page.tsx`)
+**Purpose**: Manage agent's customer base
+**Features**:
+- Customer directory
+- Purchase history
+- Contact information
+- Customer notes
+- Communication tools
+
+#### Add Customer (`/agent/customers/add/page.tsx`)
+**Purpose**: Register new customer
+**Form Fields**:
+- Customer details
+- Contact information
+- Vehicle information
+- Preferences
+- Notes
+
+#### Customer Details (`/agent/customers/[id]/page.tsx`)
+**Purpose**: Detailed customer view
+**Features**:
+- Complete customer profile
+- Purchase history
+- Outstanding vouchers
+- Communication log
+- Edit options
+
+### Commission & Profile
+
+#### Commission Tracking (`/agent/commission/page.tsx`)
+**Purpose**: Monitor earnings and commissions
+**Features**:
+- Commission summary
+- Payment history
+- Rate information
+- Performance metrics
+- Payout schedules
+
+#### Agent Profile (`/agent/profile/page.tsx`)
+**Purpose**: Agent account management
+**Features**:
+- Personal information
+- Business details
+- Commission rates
+- Payment preferences
+- Performance statistics
+
+---
+
+## Enforcement Portal
+
+**Access**: `/officer/*`
+**Target Users**: Parking enforcement officers, compliance checkers
+**Authentication Required**: Yes
+
+### Dashboard (`/officer/page.tsx`)
+**Purpose**: Enforcement officer activity hub
+**Key Features**:
+- Daily activity summary
+- Violation statistics
+- Scan history
+- Quick access to tools
+- Performance metrics
+
+**Training Points**:
+- Emphasize mobile-first design
+- Show scanning workflow
+- Explain violation process
+
+### Scanning & Verification
+
+#### QR Code Scanner (`/officer/scan/page.tsx`)
+**Purpose**: Scan parking receipts for verification
+**Features**:
+- Camera-based QR scanning
+- Receipt validation
+- Real-time verification
+- Invalid receipt alerts
+- Scan history logging
+
+**Technical Requirements**:
+- Camera permissions
+- QR code library integration
+- Offline capability
+- Secure validation
+
+**Training Notes**:
+- Proper scanning technique
+- Handling invalid receipts
+- Troubleshooting scan issues
+
+#### Plate Check (`/officer/plate-check/page.tsx`)
+**Purpose**: Verify vehicle registration and parking status
+**Features**:
+- License plate lookup
+- Vehicle information display
+- Parking session verification
+- Violation history
+- Owner contact information
+
+**Process**:
+1. Enter license plate number
+2. System checks registration
+3. Displays parking status
+4. Shows violation history
+5. Provides enforcement options
+
+### Violation Management
+
+#### Issue Violation (`/officer/violation/page.tsx`)
+**Purpose**: Create new parking violations
+**Form Fields**:
+- License plate number
+- Violation type
+- Location information
+- Photo evidence
+- Officer notes
+- Fine amount
+
+**Evidence Requirements**:
+- Minimum 2 photos
+- GPS location stamp
+- Timestamp verification
+- Officer identification
+
+#### Violation List (`/officer/violations/page.tsx`)
+**Purpose**: View issued violations
+**Features**:
+- Violation history
+- Status tracking
+- Evidence links
+- Appeal information
+- Payment status
+
+#### Evidence Management (`/officer/evidence/page.tsx`)
+**Purpose**: Manage violation evidence
+**Features**:
+- Photo/video gallery
+- Evidence categorization
+- Quality verification
+- Storage management
+- Legal compliance
+
+#### Evidence Viewer (`/officer/evidence/[id]/page.tsx`)
+**Purpose**: View specific evidence item
+**Features**:
+- Full-size image/video display
+- Metadata information
+- Download options
+- Legal annotations
+- Chain of custody
+
+### Patrol Management
+
+#### Patrol Dashboard (`/officer/patrol/page.tsx`)
+**Purpose**: Manage patrol routes and activities
+**Features**:
+- Route assignment
+- GPS tracking
+- Activity logging
+- Zone coverage
+- Performance metrics
+
+**Patrol Process**:
+1. Check assigned routes
+2. Log patrol start
+3. Scan receipts in zone
+4. Issue violations as needed
+5. Complete patrol report
+
+### Reporting
+
+#### Officer Reports (`/officer/reports/page.tsx`)
+**Purpose**: Generate enforcement reports
+**Features**:
+- Daily activity reports
+- Violation summaries
+- Performance metrics
+- Revenue tracking
+- Compliance statistics
+
+---
+
+## Admin Portal
+
+**Access**: `/admin/*`
+**Target Users**: System administrators, municipal managers
+**Authentication Required**: Yes (Admin role)
+
+### Dashboard (`/admin/page.tsx`)
+**Purpose**: System-wide overview and management
+**Key Features**:
+- System health metrics
+- Revenue dashboard
+- User activity summary
+- Recent violations
+- Performance indicators
+
+**Training Points**:
+- Focus on key metrics
+- Explain alert systems
+- Show drill-down capabilities
+
+### User Management
+
+#### User List (`/admin/users/page.tsx`)
+**Purpose**: Manage all system users
+**Features**:
+- User directory
+- Role management
+- Account status
+- Activity monitoring
+- Bulk operations
+
+#### Agent Management (`/admin/agents/page.tsx`)
+**Purpose**: Manage parking agents
+**Features**:
+- Agent directory
+- Commission settings
+- Performance tracking
+- Territory assignment
+- Approval workflow
+
+#### Create User (`/admin/users/create/page.tsx`)
+**Purpose**: Add new system users
+**Form Fields**:
+- User information
+- Role assignment
+- Permissions
+- Initial settings
+- Notification preferences
+
+#### User Details (`/admin/users/[id]/page.tsx`)
+**Purpose**: Detailed user management
+**Features**:
+- Complete user profile
+- Activity history
+- Permission management
+- Account actions
+- Audit trail
+
+### Financial Management
+
+#### Payment Processing (`/admin/payments/page.tsx`)
+**Purpose**: Monitor payment transactions
+**Features**:
+- Transaction history
+- Payment status
+- Refund processing
+- Revenue analytics
+- Reconciliation tools
+
+#### Agent Settlements (`/admin/settlements/page.tsx`)
+**Purpose**: Manage agent commission payments
+**Features**:
+- Settlement calculations
+- Payment processing
+- Commission tracking
+- Dispute resolution
+- Audit trails
+
+### System Configuration
+
+#### System Settings (`/admin/settings/page.tsx`)
+**Purpose**: Configure system parameters
+**Settings Categories**:
+- Parking rates and zones
+- Commission structures
+- Notification templates
+- Security settings
+- Integration configurations
+
+#### Configuration Management (`/admin/config/page.tsx`)
+**Purpose**: Advanced system configuration
+**Features**:
+- Zone management
+- Pricing structures
+- Enforcement rules
+- System parameters
+- Feature toggles
+
+### Analytics & Reporting
+
+#### System Reports (`/admin/reports/page.tsx`)
+**Purpose**: Comprehensive system analytics
+**Report Types**:
+- Revenue reports
+- User activity
+- Violation statistics
+- Performance metrics
+- Compliance reports
+
+**Features**:
+- Interactive dashboards
+- Export functionality
+- Scheduled reports
+- Custom date ranges
+- Drill-down capabilities
+
+---
+
+## Shared Components
+
+Located in `/components/shared/`, these components provide consistent functionality across all portals.
+
+### Core Components
+
+#### Loading Spinner (`/components/shared/loading-spinner.tsx`)
+**Purpose**: Consistent loading states
+**Usage**: Page transitions, data fetching, form submissions
+
+#### QR Code Display (`/components/shared/qr-code-display.tsx`)
+**Purpose**: Generate and display QR codes
+**Features**:
+- Customizable size
+- Error correction
+- Download functionality
+- Print optimization
+
+#### Parking Session Card (`/components/shared/parking-session-card.tsx`)
+**Purpose**: Display parking session information
+**Features**:
+- Session details
+- Status indicators
+- Action buttons
+- Responsive design
+
+#### Violation Card (`/components/shared/violation-card.tsx`)
+**Purpose**: Display violation information
+**Features**:
+- Violation details
+- Evidence thumbnails
+- Status tracking
+- Action buttons
+
+#### Stats Card (`/components/shared/stats-card.tsx`)
+**Purpose**: Display statistical information
+**Features**:
+- Metric display
+- Trend indicators
+- Comparison data
+- Visual charts
+
+#### Data Table (`/components/shared/data-table.tsx`)
+**Purpose**: Consistent table display with advanced features
+**Features**:
+- Sorting and filtering
+- Pagination
+- Search functionality
+- Export options
+- Responsive design
+
+#### Status Timeline (`/components/shared/status-timeline.tsx`)
+**Purpose**: Display process status and history
+**Features**:
+- Step-by-step progress
+- Status indicators
+- Timestamps
+- Interactive elements
+
+#### Empty State (`/components/shared/empty-state.tsx`)
+**Purpose**: Handle no-data scenarios
+**Features**:
+- Contextual messaging
+- Action suggestions
+- Illustration support
+- Consistent styling
+
+#### Confirmation Dialog (`/components/shared/confirmation-dialog.tsx`)
+**Purpose**: User action confirmation
+**Features**:
+- Customizable messages
+- Action buttons
+- Keyboard navigation
+- Accessibility support
+
+---
+
+## User Workflows
+
+### Motorist Workflow
+
+#### Standard Parking Process
+1. **Login** → Motorist dashboard
+2. **Find Parking** → Select location and duration
+3. **Select Vehicle** → Choose from registered vehicles
+4. **Payment** → Process payment securely
+5. **Receipt** → Generate QR code receipt
+6. **Verification** → Officer scans QR code
+
+#### Vehicle Registration Process
+1. **Navigate** → Vehicles section
+2. **Add Vehicle** → Enter vehicle details
+3. **Verification** → Upload required documents
+4. **Approval** → System validates information
+5. **Activation** → Vehicle ready for parking
+
+### Agent Workflow
+
+#### Voucher Sales Process
+1. **Create Voucher** → Generate parking vouchers
+2. **Customer Assignment** → Link to customer account
+3. **Payment Processing** → Collect payment
+4. **Delivery** → Provide QR code or physical voucher
+5. **Commission Tracking** → Automatic commission calculation
+
+#### Customer Management Process
+1. **Customer Registration** → Add new customer
+2. **Vehicle Information** → Register customer vehicles
+3. **Voucher Sales** → Process voucher purchases
+4. **Relationship Management** → Maintain customer records
+
+### Enforcement Workflow
+
+#### Standard Enforcement Process
+1. **Patrol Assignment** → Receive patrol route
+2. **QR Scanning** → Verify parking receipts
+3. **Plate Checking** → Validate vehicle registration
+4. **Violation Processing** → Issue violations if needed
+5. **Evidence Collection** → Document violations
+6. **Report Submission** → Complete patrol report
+
+#### Violation Issuance Process
+1. **Identify Violation** → Observe parking violation
+2. **Plate Verification** → Check vehicle registration
+3. **Evidence Collection** → Take required photos
+4. **Violation Creation** → Complete violation form
+5. **Submission** → Submit to system
+6. **Notification** → System notifies vehicle owner
+
+### Admin Workflow
+
+#### System Management Process
+1. **Dashboard Review** → Monitor system health
+2. **User Management** → Handle user accounts
+3. **Financial Oversight** → Monitor payments and commissions
+4. **Report Generation** → Create system reports
+5. **Configuration Updates** → Adjust system settings
+
+#### Agent Onboarding Process
+1. **Application Review** → Evaluate agent applications
+2. **Background Check** → Verify agent credentials
+3. **Account Creation** → Set up agent account
+4. **Training Assignment** → Provide system training
+5. **Territory Assignment** → Assign sales territory
+6. **Commission Setup** → Configure commission rates
+
+---
+
+## Technical Implementation
+
+### Authentication System
+- **Session-based authentication** with secure cookies
+- **Role-based access control** (RBAC)
+- **Multi-factor authentication** support
+- **Password security** with hashing and salting
+
+### Database Schema
+\`\`\`sql
+-- Core entities
+Users (id, email, role, created_at, updated_at)
+Vehicles (id, user_id, plate_number, make, model, color)
+ParkingSessions (id, user_id, vehicle_id, start_time, end_time, amount)
+Receipts (id, session_id, qr_code, public_id, created_at)
+Violations (id, officer_id, vehicle_id, type, amount, status)
+Agents (id, user_id, commission_rate, territory)
+Vouchers (id, agent_id, type, amount, quantity, status)
+\`\`\`
+
+### API Structure
+\`\`\`
+/api/
+├── auth/                   # Authentication endpoints
+├── motorist/              # Motorist-specific APIs
+├── agent/                 # Agent-specific APIs
+├── officer/               # Enforcement APIs
+├── admin/                 # Admin APIs
+├── payments/              # Payment processing
+└── public/                # Public verification APIs
+\`\`\`
+
+### Security Measures
+- **Input validation** with Zod schemas
+- **SQL injection prevention** with Prisma ORM
+- **XSS protection** with content security policies
+- **CSRF protection** with tokens
+- **Rate limiting** on API endpoints
+- **Audit logging** for sensitive operations
+
+### Performance Optimization
+- **Server-side rendering** with Next.js
+- **Image optimization** with Next.js Image component
+- **Code splitting** for reduced bundle sizes
+- **Caching strategies** for frequently accessed data
+- **Progressive Web App** features for mobile
+
+---
+
+## Training Guidelines
+
+### New User Onboarding
+
+#### Motorist Training
+**Duration**: 30 minutes
+**Topics**:
+1. Account registration and vehicle setup
+2. Finding and paying for parking
+3. Understanding QR code receipts
+4. Managing payment methods
+5. Viewing parking history
+
+**Hands-on Practice**:
+- Complete a parking transaction
+- Add a vehicle to account
+- Download and share a receipt
+
+#### Agent Training
+**Duration**: 2 hours
+**Topics**:
+1. System overview and agent role
+2. Voucher creation and management
+3. Customer relationship management
+4. Commission structure and tracking
+5. Sales reporting and analytics
+
+**Certification Requirements**:
+- Pass knowledge assessment
+- Complete supervised sales transactions
+- Demonstrate customer service skills
+
+#### Enforcement Officer Training
+**Duration**: 4 hours
+**Topics**:
+1. Mobile device operation
+2. QR code scanning procedures
+3. Violation issuance process
+4. Evidence collection requirements
+5. Legal compliance and procedures
+
+**Field Training**:
+- Shadow experienced officer
+- Practice scanning and violation issuance
+- Complete patrol route independently
+
+#### Administrator Training
+**Duration**: 8 hours
+**Topics**:
+1. System architecture overview
+2. User and agent management
+3. Financial reporting and reconciliation
+4. System configuration and maintenance
+5. Troubleshooting and support
+
+**Advanced Topics**:
+- Database management
+- Integration configuration
+- Security monitoring
+- Performance optimization
+
+### Ongoing Training
+
+#### Monthly Updates
+- New feature announcements
+- Policy changes
+- Performance metrics review
+- Best practices sharing
+
+#### Quarterly Reviews
+- System performance analysis
+- User feedback incorporation
+- Process improvement initiatives
+- Technology updates
+
+### Support Resources
+
+#### Documentation
+- User manuals for each portal
+- Video tutorials and walkthroughs
+- FAQ sections with common issues
+- Troubleshooting guides
+
+#### Support Channels
+- **Help Desk**: Phone and email support
+- **Live Chat**: Real-time assistance
+- **Knowledge Base**: Self-service resources
+- **Training Portal**: Ongoing education
+
+#### Performance Monitoring
+- User activity tracking
+- Error rate monitoring
+- Performance metrics
+- User satisfaction surveys
+
+---
+
+## Conclusion
+
+The MetroPark system represents a comprehensive solution for modern parking management, combining user-friendly interfaces with powerful administrative tools. This documentation serves as both a technical reference and training manual, ensuring all users can effectively utilize the system's capabilities.
+
+For additional support or questions not covered in this guide, please contact the system administrator or refer to the help resources available within each portal.
+
+---
+
+**Document Version**: 1.0  
+**Last Updated**: December 2024  
+**Next Review**: March 2025
+\`\`\`
